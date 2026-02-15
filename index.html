@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settle Japan — International Relocation Support</title>
+    <meta name="description" content="Language, housing search, and administrative support for professionals relocating to Japan. Translation, document assistance, and settling-in guidance.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --indigo: #1B365D;
+            --indigo-light: #2A4A7F;
+            --indigo-dark: #0F1F3D;
+            --gold: #C4A35A;
+            --gold-light: #D4BA7A;
+            --charcoal: #2C2C2C;
+            --text: #3A3A3A;
+            --text-light: #6B6B6B;
+            --bg: #FAFAF8;
+            --white: #FFFFFF;
+            --border: #E8E6E1;
+            --section-alt: #F5F4F0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: var(--indigo);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== Typography ===== */
+        h1, h2, h3, h4 {
+            color: var(--indigo);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+        h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+        h3 { font-size: 1.2rem; }
+
+        /* ===== Layout ===== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            margin-bottom: 16px;
+        }
+
+        .section-subtext {
+            color: var(--text-light);
+            max-width: 600px;
+            font-size: 1.05rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-header .section-subtext {
+            margin: 0 auto;
+        }
+
+        /* ===== Divider ===== */
+        .divider {
+            width: 48px;
+            height: 1px;
+            background: var(--gold);
+            margin: 24px auto;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(250, 250, 248, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--indigo);
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--indigo);
+        }
+
+        .nav-cta {
+            background: var(--indigo);
+            color: var(--white) !important;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--indigo-light);
+            color: var(--white) !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .menu-toggle span {
+            width: 22px;
+            height: 2px;
+            background: var(--charcoal);
+            transition: all 0.3s;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(27,54,93,0.04) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 640px;
+        }
+
+        .hero h1 {
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--indigo);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--indigo-light);
+            color: var(--white);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(27,54,93,0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--indigo);
+            border: 1.5px solid var(--indigo);
+        }
+
+        .btn-outline:hover {
+            background: var(--indigo);
+            color: var(--white);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        /* ===== Pain Points ===== */
+        .pain {
+            background: var(--section-alt);
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+        }
+
+        .pain-card {
+            padding: 32px 28px;
+            background: var(--white);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .pain-card .icon {
+            width: 44px;
+            height: 44px;
+            background: var(--indigo);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+
+        .pain-card h3 {
+            margin-bottom: 8px;
+            color: var(--charcoal);
+        }
+
+        .pain-card p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+        }
+
+        /* ===== Services ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            padding: 36px 32px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .service-number {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 12px;
+            letter-spacing: 0.05em;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: var(--charcoal);
+        }
+
+        .service-card p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .service-card ul li {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            padding: 3px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .service-card ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 11px;
+            width: 6px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        /* ===== How It Works ===== */
+        .how {
+            background: var(--section-alt);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 36px;
+            left: calc(33.33% / 2);
+            right: calc(33.33% / 2);
+            height: 1px;
+            background: var(--border);
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-num {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--indigo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--indigo);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step h3 {
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* ===== Pricing ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            padding: 40px 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            position: relative;
+        }
+
+        .price-card.featured {
+            border-color: var(--indigo);
+            box-shadow: 0 8px 32px rgba(27,54,93,0.1);
+        }
+
+        .price-card.featured::after {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 36px;
+            background: var(--gold);
+            color: var(--white);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 12px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .price-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 8px;
+        }
+
+        .price-amount {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--indigo);
+            margin-bottom: 4px;
+        }
+
+        .price-note {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .price-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .price-list li {
+            padding: 8px 0;
+            font-size: 0.92rem;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .price-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 16px;
+            width: 10px;
+            height: 10px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+        }
+
+        .price-list li:last-child {
+            border-bottom: none;
+        }
+
+        .price-card .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            background: var(--section-alt);
+        }
+
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 24px 0;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+            line-height: 1.5;
+        }
+
+        .faq-question:hover {
+            color: var(--indigo);
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: var(--gold);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+        .faq-item.open .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding-bottom: 24px;
+        }
+
+        .faq-answer p {
+            font-size: 0.94rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* ===== Contact ===== */
+        .contact {
+            background: var(--indigo);
+            color: var(--white);
+        }
+
+        .contact .section-label {
+            color: var(--gold);
+        }
+
+        .contact .section-heading {
+            color: var(--white);
+        }
+
+        .contact .section-subtext {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 6px;
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.35);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group select option {
+            background: var(--indigo-dark);
+            color: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--indigo-dark);
+            font-weight: 600;
+            padding: 14px 32px;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            color: var(--indigo-dark);
+            transform: translateY(-1px);
+        }
+
+        .contact-info {
+            padding-top: 12px;
+        }
+
+        .contact-info h3 {
+            color: var(--white);
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-method:last-of-type {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold);
+        }
+
+        .contact-method-text {
+            font-size: 0.92rem;
+        }
+
+        .contact-method-text strong {
+            display: block;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .contact-method-text span {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+
+        .response-note {
+            margin-top: 24px;
+            padding: 16px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: var(--indigo-dark);
+            color: rgba(255,255,255,0.5);
+            padding: 40px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-brand {
+            font-size: 0.85rem;
+        }
+
+        .footer-brand .logo {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .footer-tagline {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ===== Mobile ===== */
+        @media (max-width: 768px) {
+            section {
+                padding: 56px 0;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                flex-direction: column;
+                padding: 16px 24px;
+                gap: 0;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links li:last-child {
+                border-bottom: none;
+                padding-top: 16px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero {
+                padding: 120px 0 64px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .steps::before {
+                display: none;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== Form Success State ===== */
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        .form-success h3 {
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .form-success p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ===== Animations ===== */
+        @media (prefers-reduced-motion: no-preference) {
+            .fade-in {
+                opacity: 0;
+                transform: translateY(16px);
+                transition: opacity 0.5s ease, transform 0.5s ease;
+            }
+
+            .fade-in.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="nav">
+        <div class="container nav-inner">
+            <a href="#" class="logo">Settle<span>Japan</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact" class="nav-cta">Get Started</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <p class="section-label">International Relocation Support</p>
+                <h1>Your guide to a smooth&nbsp;move to&nbsp;Japan</h1>
+                <p>Language support, housing search assistance, and administrative guidance for professionals relocating to Japan. We help you understand and navigate every step.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Start Your Relocation</a>
+                    <a href="#services" class="btn btn-outline">View Services</a>
+                </div>
+                <span class="hero-tag">Serving Tokyo, Osaka, Yokohama, and beyond</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section class="pain" id="pain">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">The Challenge</p>
+                <h2 class="section-heading">Moving to Japan is exciting.<br>The paperwork isn't.</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="pain-grid">
+                <div class="pain-card fade-in">
+                    <div class="icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
+                    </div>
+                    <h3>Language Barrier</h3>
+                    <p>Most listings, contracts, and government forms are entirely in Japanese with no English alternatives available.</p>
+                </div>
+                <div class="pain-card fade-in">
+                    <div class="icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3>Complex Requirements</h3>
+                    <p>Guarantors, resident cards, proof of employment, hanko stamps &mdash; the requirements can feel overwhelming.</p>
+                </div>
+                <div class="pain-card fade-in">
+                    <div class="icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3>Time Pressure</h3>
+                    <p>Coordinating ward registration, bank accounts, utilities, and housing simultaneously &mdash; all while starting a new role.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">What We Do</p>
+                <h2 class="section-heading">Comprehensive relocation support</h2>
+                <p class="section-subtext">We provide language, research, and administrative assistance so you can focus on your new life in Japan.</p>
+                <div class="divider"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-number">01</div>
+                    <h3>Housing Search Assistance</h3>
+                    <p>We research and curate housing options that match your needs, translate listings, and help you understand the process.</p>
+                    <ul>
+                        <li>Curated property recommendations</li>
+                        <li>Neighborhood comparison guides</li>
+                        <li>Listing translation and explanation</li>
+                        <li>Cost breakdown and analysis</li>
+                    </ul>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-number">02</div>
+                    <h3>Translation & Communication</h3>
+                    <p>We translate documents, help you draft inquiries, and attend viewings as your interpreter.</p>
+                    <ul>
+                        <li>Contract clause explanation</li>
+                        <li>Inquiry drafting assistance</li>
+                        <li>In-person interpretation at viewings</li>
+                        <li>Ongoing document translation</li>
+                    </ul>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-number">03</div>
+                    <h3>Application Support</h3>
+                    <p>We assist you with completing application forms, preparing required documents, and understanding guarantor requirements.</p>
+                    <ul>
+                        <li>Application form assistance</li>
+                        <li>Document preparation guidance</li>
+                        <li>Guarantor requirement explanation</li>
+                        <li>Visa and ID document support</li>
+                    </ul>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-number">04</div>
+                    <h3>Utility & Phone Setup</h3>
+                    <p>We guide you through setting up electricity, gas, water, internet, and getting a Japanese phone number.</p>
+                    <ul>
+                        <li>Electricity, gas, and water guidance</li>
+                        <li>Internet provider comparison</li>
+                        <li>SIM card and phone number assistance</li>
+                        <li>Service activation support</li>
+                    </ul>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-number">05</div>
+                    <h3>Bank Account Guidance</h3>
+                    <p>We help you understand your options, prepare required documents, and book your bank appointment.</p>
+                    <ul>
+                        <li>Bank comparison and recommendation</li>
+                        <li>Required document checklist</li>
+                        <li>Appointment booking assistance</li>
+                        <li>Process walkthrough</li>
+                    </ul>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-number">06</div>
+                    <h3>Ward Registration Support</h3>
+                    <p>We guide you through the resident registration process at your local ward office.</p>
+                    <ul>
+                        <li>Required documents checklist</li>
+                        <li>Form completion assistance</li>
+                        <li>Ward office appointment guidance</li>
+                        <li>My Number card process explanation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how" id="how">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">The Process</p>
+                <h2 class="section-heading">Three steps to settling in</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="steps">
+                <div class="step fade-in">
+                    <div class="step-num">1</div>
+                    <h3>Free Consultation</h3>
+                    <p>We discuss your timeline, budget, preferred areas, and what level of support you need for your move.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-num">2</div>
+                    <h3>Research & Preparation</h3>
+                    <p>We curate housing options, prepare document checklists, and create a tailored relocation plan for you.</p>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-num">3</div>
+                    <h3>Move In With Confidence</h3>
+                    <p>With translation support and administrative guidance, you complete each step with full understanding.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">Pricing</p>
+                <h2 class="section-heading">Flat-fee relocation packages</h2>
+                <p class="section-subtext">Transparent, fixed pricing. No hidden fees, no commission. Choose the level of support you need.</p>
+                <div class="divider"></div>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card fade-in">
+                    <div class="price-label">Essential</div>
+                    <div class="price-amount">&yen;50,000</div>
+                    <p class="price-note">One-time flat fee</p>
+                    <ul class="price-list">
+                        <li>Housing search assistance (1 property)</li>
+                        <li>Listing translation</li>
+                        <li>Contract clause explanation</li>
+                        <li>Inquiry drafting support</li>
+                        <li>Application form assistance</li>
+                        <li>Email support for 14 days</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Get Started</a>
+                </div>
+                <div class="price-card featured fade-in">
+                    <div class="price-label">Complete</div>
+                    <div class="price-amount">&yen;150,000</div>
+                    <p class="price-note">One-time flat fee</p>
+                    <ul class="price-list">
+                        <li>Full housing search assistance</li>
+                        <li>Translation and interpretation</li>
+                        <li>Application and document support</li>
+                        <li>Utility and internet setup guidance</li>
+                        <li>Bank account appointment booking</li>
+                        <li>Ward registration guidance</li>
+                        <li>SIM / phone number assistance</li>
+                        <li>30 days of ongoing support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">FAQ</p>
+                <h2 class="section-heading">Common questions</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item fade-in">
+                    <button class="faq-question">Do you sign the lease on my behalf?</button>
+                    <div class="faq-answer">
+                        <p>No. The lease agreement is always directly between you and the landlord or property management company. We provide translation and document assistance so you fully understand the terms, but we are not a party to the contract.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question">Do you negotiate rent for me?</button>
+                    <div class="faq-answer">
+                        <p>We help you understand current market rates and assist you in drafting inquiries. All communication and decisions remain between you and the landlord. We facilitate understanding, not negotiation.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question">What exactly is included in the service fee?</button>
+                    <div class="faq-answer">
+                        <p>Our flat fee covers relocation consulting: language support, property research, document translation, administrative guidance, and settling-in assistance. We do not charge commission or percentages based on rent.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question">Can you help if I'm moving from outside Japan?</button>
+                    <div class="faq-answer">
+                        <p>Yes. Much of our research, translation, and preparation work can be done remotely before you arrive. We coordinate everything so that when you land in Japan, your checklist is clear and manageable.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question">Do I need a guarantor to rent in Japan?</button>
+                    <div class="faq-answer">
+                        <p>Most landlords require either a Japanese guarantor or a guarantor company (hoshounin or hoshou gaisha). We explain the options, help you understand the process, and assist with the required paperwork.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question">Which cities do you cover?</button>
+                    <div class="faq-answer">
+                        <p>We primarily support relocations to Tokyo, Osaka, Yokohama, Nagoya, and Fukuoka. Other cities are available on request &mdash; reach out and we'll let you know how we can help.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in">
+                    <button class="faq-question">How is this different from a real estate agency?</button>
+                    <div class="faq-answer">
+                        <p>We are a relocation consulting service, not a real estate agency. We do not broker properties, handle deposits, or represent you in lease agreements. We provide the language, research, and administrative support to help you navigate the process yourself with confidence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-label">Get In Touch</p>
+                <h2 class="section-heading">Ready to start your relocation?</h2>
+                <p class="section-subtext">Book a free consultation. We'll discuss your needs, timeline, and how we can support your move.</p>
+                <div class="divider"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="fade-in">
+                    <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                        <input type="hidden" name="form-name" value="contact">
+                        <p style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="you@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">Target City</label>
+                                <select id="city" name="city">
+                                    <option value="">Select a city</option>
+                                    <option value="Tokyo">Tokyo</option>
+                                    <option value="Osaka">Osaka</option>
+                                    <option value="Yokohama">Yokohama</option>
+                                    <option value="Nagoya">Nagoya</option>
+                                    <option value="Fukuoka">Fukuoka</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="timeline">Move Timeline</label>
+                                <select id="timeline" name="timeline">
+                                    <option value="">Select timeline</option>
+                                    <option value="Within 1 month">Within 1 month</option>
+                                    <option value="1-3 months">1&ndash;3 months</option>
+                                    <option value="3-6 months">3&ndash;6 months</option>
+                                    <option value="6+ months">6+ months</option>
+                                    <option value="Just exploring">Just exploring</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Tell us about your move</label>
+                            <textarea id="message" name="message" placeholder="Where are you moving from? Any specific needs or concerns?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold">Send Inquiry</button>
+                    </form>
+                    <div class="form-success" id="formSuccess">
+                        <h3>Thank you!</h3>
+                        <p>We've received your inquiry and will respond within 24 hours.</p>
+                    </div>
+                </div>
+                <div class="contact-info fade-in">
+                    <h3>Other ways to reach us</h3>
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="22,6 12,13 2,6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
+                        <div class="contact-method-text">
+                            <strong>Email</strong>
+                            <span>hello@settlejapan.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
+                        <div class="contact-method-text">
+                            <strong>LINE</strong>
+                            <span>@settlejapan</span>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                        </div>
+                        <div class="contact-method-text">
+                            <strong>WhatsApp</strong>
+                            <span>+81 XX-XXXX-XXXX</span>
+                        </div>
+                    </div>
+                    <div class="response-note">
+                        We typically respond within 24 hours. Consultations are available in English and Japanese.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <div class="logo">Settle<span>Japan</span></div>
+                <p class="footer-tagline">International Relocation Consulting Service</p>
+            </div>
+            <ul class="footer-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile nav on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Nav shadow on scroll
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 10);
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isOpen = item.classList.contains('open');
+
+                // Close all others
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+                // Toggle current
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+
+        // Fade-in on scroll (Intersection Observer)
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        }
+
+        // Form handling (Netlify Forms)
+        const form = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = new URLSearchParams(new FormData(form)).toString();
+
+            try {
+                const response = await fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: data
+                });
+
+                if (response.ok) {
+                    form.style.display = 'none';
+                    formSuccess.classList.add('show');
+                    form.reset();
+                }
+            } catch (error) {
+                form.style.display = 'none';
+                formSuccess.classList.add('show');
+            }
+        });
+    </script>
+
+</body>
+</html>
